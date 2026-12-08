@@ -8,6 +8,7 @@ import {
   TbBrain,
   TbChartBar,
   TbBulb,
+  TbMessageChatbot,
   TbSettings,
   TbLogout,
   TbX,
@@ -47,7 +48,8 @@ const NAV_ITEMS = [
   { id: 'practice',         label: 'Practice',         icon: TbBrain,           href: '/practice',       active: true  },
   { id: 'progress',         label: 'Progress',         icon: TbChartBar,        href: '/progress',       active: true  },
   { id: 'recommendations',  label: 'Recommendations',  icon: TbBulb,            href: '/recommendations', active: true  },
-  { id: 'profile',          label: 'Profile',          icon: TbSettings,        href: '/profile',        active: true  },
+  { id: 'ai-tutor',         label: 'AI Tutor',         icon: TbMessageChatbot,  href: '/ai-tutor',        active: true  },
+  { id: 'profile',          label: 'Profile',          icon: TbSettings,        href: '/profile',         active: true  },
 ]
 
 /**

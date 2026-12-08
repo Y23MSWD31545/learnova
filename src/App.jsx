@@ -12,6 +12,7 @@ import LessonsPage from './pages/LessonsPage'
 import ProgressPage from './pages/ProgressPage'
 import ProfilePage from './pages/ProfilePage'
 import RecommendationsPage from './pages/RecommendationsPage'
+import AITutorPage from './pages/AITutorPage'
 import PrivateRoute from './components/auth/PrivateRoute'
 import './App.css'
 
@@ -35,6 +36,7 @@ function App() {
         <Route path="/practice" element={<PrivateRoute><PracticePage /></PrivateRoute>} />
         <Route path="/progress" element={<PrivateRoute><ProgressPage /></PrivateRoute>} />
         <Route path="/recommendations" element={<PrivateRoute><RecommendationsPage /></PrivateRoute>} />
+        <Route path="/ai-tutor" element={<PrivateRoute><AITutorPage /></PrivateRoute>} />
         <Route path="/profile" element={<PrivateRoute><ProfilePage /></PrivateRoute>} />
 
         {/* Protected Assessment flow — result MUST come before /:assessmentId */}

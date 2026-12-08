@@ -30,9 +30,9 @@ const BASE_URL = 'http://localhost:8080'
  */
 const postJSON = async (endpoint, body) => {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
-    method:  'POST',
+    method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify(body),
+    body: JSON.stringify(body),
   })
 
   // Try to parse the response body regardless of status code
@@ -66,7 +66,7 @@ const postJSON = async (endpoint, body) => {
  */
 const getJSON = async (endpoint) => {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
-    method:  'GET',
+    method: 'GET',
     headers: { 'Content-Type': 'application/json' },
   })
 
@@ -97,7 +97,7 @@ const getJSON = async (endpoint) => {
  */
 const putEmpty = async (endpoint) => {
   const response = await fetch(`${BASE_URL}${endpoint}`, {
-    method:  'PUT',
+    method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
   })
 
@@ -135,7 +135,7 @@ const putEmpty = async (endpoint) => {
 export const registerUser = (data) =>
   postJSON('/api/auth/register', {
     fullName: data.fullName,
-    email:    data.email,
+    email: data.email,
     password: data.password,
   })
 
@@ -147,7 +147,7 @@ export const registerUser = (data) =>
  */
 export const loginUser = (data) =>
   postJSON('/api/auth/login', {
-    email:    data.email,
+    email: data.email,
     password: data.password,
   })
 
@@ -192,7 +192,7 @@ export const getQuestionsBySkill = (skillId) => {
 export const startAttempt = async (studentId, assessmentId) => {
   const url = `/api/attempts/start?studentId=${studentId}&assessmentId=${assessmentId}`
   const response = await fetch(`${BASE_URL}${url}`, {
-    method:  'POST',
+    method: 'POST',
     headers: { 'Content-Type': 'application/json' },
   })
   let data
@@ -218,7 +218,7 @@ export const submitAnswer = async ({ attemptId, questionId, selectedAnswer, time
     `&timeTakenSeconds=${timeTakenSeconds}`
 
   const response = await fetch(`${BASE_URL}${url}`, {
-    method:  'POST',
+    method: 'POST',
     headers: { 'Content-Type': 'application/json' },
   })
   let data
@@ -434,4 +434,42 @@ export const updateStudentProfile = async (studentId, data) => {
     throw new Error(parsed?.message || parsed?.error || `Request failed (${response.status})`)
   }
   return parsed
+}
+
+/* ────────────────────────────────────────────────
+   AI Tutor Chat endpoint
+──────────────────────────────────────────────── */
+
+/**
+ * Send a message and conversation history to the Spring Boot AI Tutor backend.
+ *
+ * @param {string} message
+ * @param {Array<{ role: 'user'|'assistant', content: string }>} [history]
+ * @returns {Promise<{ reply: string }>}
+ */
+
+export const sendChatMessage = (message, history = [], options = {}) => {
+  const sanitizedHistory = Array.isArray(history)
+    ? history
+      .filter(
+        (item) =>
+          item &&
+          (item.role === 'user' || item.role === 'assistant') &&
+          typeof item.content === 'string' &&
+          item.content.trim().length > 0
+      )
+      .map((item) => ({
+        role: item.role,
+        content: item.content,
+      }))
+    : []
+
+  return postJSON(
+    '/api/chat',
+    {
+      message,
+      history: sanitizedHistory,
+    },
+    { signal: options.signal }
+  )
 }

@@ -1,0 +1,11 @@
+warning: in the working copy of 'src/App.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/dashboard/layout/DashboardSidebar.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/dashboard/sections/AITutorCard.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages-styles.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/services/api.js', LF will be replaced by CRLF the next time Git touches it
+ src/App.jsx                                        |   2 [32m+[m
+ .../dashboard/layout/DashboardSidebar.jsx          |   4 [32m+[m[31m-[m
+ src/components/dashboard/sections/AITutorCard.jsx  |  77 [32m+[m[31m--[m
+ src/pages-styles.css                               | 653 [32m++++++++++++++++++++[m[31m-[m
+ src/services/api.js                                |  54 [32m+[m[31m-[m
+ 5 files changed, 720 insertions(+), 70 deletions(-)
